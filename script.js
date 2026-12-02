@@ -1,9 +1,20 @@
 // Přepínač: zatím bez backendu
 const USE_BACKEND = true;
 
-// TADY si každý student nastaví svoje údaje (až bude backend):
-const BACKEND_URL = "https://vdf-games-kostak-2026.onrender.com/chat";
+// TADY si každý student nastaví svoje údaje (pro nasazený backend, např. na Renderu):
+const PROD_BACKEND_URL = "https://vdf-games-kostak-2026.onrender.com/chat";
 const STUDENT_ID = "Nicolas_Doktor_4ITE";
+
+// Lokálně (Flask na :8000, Live Server nebo otevřený soubor) se automaticky použije lokální backend,
+// na internetu (např. GitHub Pages) se použije PROD_BACKEND_URL.
+const isLocal =
+  window.location.protocol === "file:" ||
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1";
+
+const BACKEND_URL = isLocal
+  ? (window.location.port === "8000" ? "/chat" : "http://127.0.0.1:8000/chat")
+  : PROD_BACKEND_URL;
 
 const form = document.getElementById("question-form");
 const textarea = document.getElementById("question");
@@ -48,15 +59,18 @@ form.addEventListener("submit", async (e) => {
       body: JSON.stringify(payload)
     });
 
+    const data = await res.json().catch(() => ({}));
+
     if (!res.ok) {
-      answerDiv.textContent = "Server vrátil chybu: " + res.status;
+      answerDiv.textContent = data.error
+        ? `Chyba serveru (${res.status}): ${data.error}`
+        : `Server vrátil chybu: ${res.status}`;
       return;
     }
 
-    const data = await res.json();
-
     if (data.reply) {
       answerDiv.textContent = data.reply;
+      textarea.value = "";
     } else if (data.error) {
       answerDiv.textContent = "Chyba serveru: " + data.error;
     } else {
@@ -67,7 +81,6 @@ form.addEventListener("submit", async (e) => {
     answerDiv.textContent = "Nepodařilo se spojit se serverem.";
   } finally {
     form.querySelector("button").disabled = false;
-    textarea.value = "";
   }
 });
 
