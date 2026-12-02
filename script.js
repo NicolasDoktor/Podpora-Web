@@ -2,7 +2,7 @@
 const USE_BACKEND = true;
 
 // TADY si každý student nastaví svoje údaje (pro nasazený backend, např. na Renderu):
-const PROD_BACKEND_URL = "https://vdf-games-kostak-2026.onrender.com/chat";
+const PROD_BACKEND_URL = "https://podpora-web.onrender.com/chat";
 const STUDENT_ID = "Nicolas_Doktor_4ITE";
 
 // Lokálně (Flask na :8000, Live Server nebo otevřený soubor) se automaticky použije lokální backend,
