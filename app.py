@@ -14,7 +14,7 @@ app = Flask(__name__)
 # Pro školní projekt povolíme CORS všude (později se dá zpřísnit)
 CORS(app)
 
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5 Flash-Lite").strip() or "gemini-3.5 Flash-Lite"
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 SYSTEM_INSTRUCTION = (
     "Jsi přátelský a stručný asistent technické podpory herního studia VDF Games. "
     "Odpovídej česky, věcně a srozumitelně. Pomáhej hráčům řešit problémy "
