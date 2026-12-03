@@ -67,15 +67,21 @@ def chat():
         }), 500
 
     try:
-        interaction = client.interactions.create(
+        # Správné volání oficiálního google-genai SDK
+        response = client.models.generate_content(
             model=GEMINI_MODEL,
-            system_instruction=SYSTEM_INSTRUCTION,
-            input=message,
+            contents=message,
+            config={
+                "system_instruction": SYSTEM_INSTRUCTION,
+            },
         )
-        reply = (interaction.output_text or "").strip()
+        
+        reply = (response.text or "").strip()
         if not reply:
             return jsonify({"error": "AI API nevrátilo žádný text."}), 502
+            
         return jsonify({"reply": reply})
+        
     except Exception:
         app.logger.exception("Chyba při volání Gemini API")
         return jsonify({"error": "Nepodařilo se získat odpověď od AI API."}), 502
